@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: personalfinancetracker
+    runtime: node
+    plan: free
+    buildCommand: npm ci --prefix server && npm ci --prefix client && npm --prefix client run build
+    startCommand: npm --prefix server start
+    healthCheckPath: /api/health/ai
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true

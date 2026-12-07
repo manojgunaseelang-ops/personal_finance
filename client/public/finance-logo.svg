@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="logo-gradient" x1="125" y1="70" x2="380" y2="450" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#078fc8" />
+      <stop offset="1" stop-color="#282079" />
+    </linearGradient>
+    <clipPath id="logo-circle">
+      <circle cx="256" cy="256" r="224" />
+    </clipPath>
+  </defs>
+  <circle cx="256" cy="256" r="224" fill="url(#logo-gradient)" />
+  <g clip-path="url(#logo-circle)" fill="#fff">
+    <path d="M96 414v-48l43-37v85H96Zm91 0V285l40 40v89h-40Zm91 0V300l43-44v158h-43Zm91 0V218l43-43v239h-43Z" />
+  </g>
+  <path d="m77 350 108-96 50 51 98-105" stroke="#fff" stroke-linecap="square" stroke-linejoin="miter" stroke-width="18" />
+  <path d="m309 171 78-29-24 80-17-25-37 40-24-23 42-46-19 3Z" fill="#fff" />
+</svg>
