@@ -27,7 +27,14 @@ export default function Auth({ onAuth, theme, onToggleTheme }) {
       const { data } = await api.post(`/auth/${isLogin ? 'login' : 'register'}`, payload);
       onAuth(data);
     } catch (err) {
-      setError(err.response?.data?.message || 'Something went wrong');
+      const message = err.response?.data?.message;
+      if (message) {
+        setError(message);
+      } else if (!err.response || err.response.status >= 500) {
+        setError('The login service is unavailable. Check that the backend is running and MongoDB Atlas allows this IP address.');
+      } else {
+        setError('Something went wrong. Check your details and try again.');
+      }
     }
   };
 
